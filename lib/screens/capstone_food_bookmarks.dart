@@ -277,12 +277,20 @@ class _MiniCapstoneDetailScreenState extends State<MiniCapstoneDetailScreen> {
   }
 
   Future<void> _checkBookmarkStatus(String itemId) async {
-    final status = await DatabaseHelper.instance.isBookmarked(itemId);
-    if (mounted) {
-      setState(() {
-        _isBookmarked = status;
-        _isLoading = false;
-      });
+    try {
+      final status = await DatabaseHelper.instance.isBookmarked(itemId);
+      if (mounted) {
+        setState(() {
+          _isBookmarked = status;
+          _isLoading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
