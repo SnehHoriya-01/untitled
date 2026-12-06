@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'screens/task1_restaurant_detail.dart';
-import 'screens/task2_address_form.dart';
-import 'screens/task3_favourites.dart';
-import 'screens/task4_orders.dart';
-import 'screens/capstone_food_bookmarks.dart';
-import 'screens/section_d_ai_demo.dart';
+import 'section_b_task1/task1_restaurant_detail.dart';
+import 'section_b_task2/task2_address_form.dart';
+import 'section_b_task3/task3_favourites.dart';
+import 'section_b_task4/task4_orders.dart';
+import 'section_c_capstone/capstone_food_bookmarks.dart';
+import 'section_d_ai/section_d_ai_demo.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +43,6 @@ class FoodDeliveryAssessmentApp extends StatelessWidget {
   }
 }
 
-/// Central Assessment Dashboard to launch any Task or Capstone section
 class AssessmentDashboardScreen extends StatelessWidget {
   const AssessmentDashboardScreen({super.key});
 
@@ -85,14 +84,11 @@ class AssessmentDashboardScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-
-          // Section B Tasks Header
           const Text(
             'Section B: Practical Coding Tasks',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-
           _buildTaskCard(
             context,
             title: 'Task 1: Restaurant Detail Navigation',
@@ -125,15 +121,12 @@ class AssessmentDashboardScreen extends StatelessWidget {
             color: Colors.purple,
             route: '/task4_place_order',
           ),
-
           const SizedBox(height: 16),
-          // Section C Mini Capstone Header
           const Text(
             'Section C: Mini Capstone Project',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-
           _buildTaskCard(
             context,
             title: 'Offline Food Bookmarks Capstone',
@@ -142,15 +135,12 @@ class AssessmentDashboardScreen extends StatelessWidget {
             color: Colors.deepOrange,
             route: '/mini_capstone',
           ),
-
           const SizedBox(height: 16),
-          // Section D AI-Augmented Learning Header
           const Text(
             'Section D: AI-Augmented Learning',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-
           _buildTaskCard(
             context,
             title: 'AI SQLite Code Demo & Debug Fix',

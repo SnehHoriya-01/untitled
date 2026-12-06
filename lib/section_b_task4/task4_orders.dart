@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import '../database/database_helper.dart';
-import '../models/food_order.dart';
+import '../core/database/database_helper.dart';
+import '../core/models/food_order.dart';
 
 /// Task 4: Saved Orders Screen with SQLite Persistence
 /// Navigation, form validation, list UI, and SQLite CRUD combined.
 
-// Screen 1: Place Order Screen
 class Task4PlaceOrderScreen extends StatefulWidget {
   const Task4PlaceOrderScreen({super.key});
 
@@ -30,10 +29,7 @@ class _Task4PlaceOrderScreenState extends State<Task4PlaceOrderScreen> {
       final itemName = _itemController.text.trim();
       final quantity = int.parse(_quantityController.text.trim());
 
-      // Create FoodOrder object
       final newOrder = FoodOrder(itemName: itemName, quantity: quantity);
-
-      // Insert into SQLite database
       await DatabaseHelper.instance.insertOrder(newOrder);
 
       if (!mounted) return;
@@ -45,12 +41,10 @@ class _Task4PlaceOrderScreenState extends State<Task4PlaceOrderScreen> {
         ),
       );
 
-      // Reset form
       _formKey.currentState!.reset();
       _itemController.clear();
       _quantityController.clear();
 
-      // Navigate to 'My Orders' screen using named route
       Navigator.pushNamed(context, '/task4_my_orders');
     }
   }
@@ -88,8 +82,6 @@ class _Task4PlaceOrderScreenState extends State<Task4PlaceOrderScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-
-              // Item Name Field Validation
               TextFormField(
                 controller: _itemController,
                 decoration: const InputDecoration(
@@ -106,8 +98,6 @@ class _Task4PlaceOrderScreenState extends State<Task4PlaceOrderScreen> {
                 },
               ),
               const SizedBox(height: 16),
-
-              // Quantity Field Validation (Positive integer)
               TextFormField(
                 controller: _quantityController,
                 keyboardType: TextInputType.number,
@@ -129,7 +119,6 @@ class _Task4PlaceOrderScreenState extends State<Task4PlaceOrderScreen> {
                 },
               ),
               const SizedBox(height: 24),
-
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.purple,
@@ -162,7 +151,6 @@ class _Task4PlaceOrderScreenState extends State<Task4PlaceOrderScreen> {
   }
 }
 
-// Screen 2: My Orders Screen (Fetches from SQLite, ListView.builder, Async delete)
 class Task4MyOrdersScreen extends StatefulWidget {
   const Task4MyOrdersScreen({super.key});
 
@@ -180,7 +168,6 @@ class _Task4MyOrdersScreenState extends State<Task4MyOrdersScreen> {
     _fetchOrders();
   }
 
-  // Fetch all orders from database on screen load / initState
   Future<void> _fetchOrders() async {
     setState(() => _isLoading = true);
     try {
@@ -199,14 +186,11 @@ class _Task4MyOrdersScreenState extends State<Task4MyOrdersScreen> {
     }
   }
 
-  // Delete record from database and call setState to remove from UI immediately
   Future<void> _deleteOrder(FoodOrder order, int index) async {
     if (order.id == null) return;
 
-    // Optimistically store deleted item in case rollback is needed
     final deletedOrder = _orders[index];
 
-    // Update state immediately for instant UI feedback
     setState(() {
       _orders.removeAt(index);
     });
@@ -222,7 +206,6 @@ class _Task4MyOrdersScreenState extends State<Task4MyOrdersScreen> {
         );
       }
     } catch (e) {
-      // Revert UI state if database delete fails
       setState(() {
         _orders.insert(index, deletedOrder);
       });

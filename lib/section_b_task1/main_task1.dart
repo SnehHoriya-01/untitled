@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/task1_restaurant_detail.dart';
+import 'task1_restaurant_detail.dart';
 
 void main() {
   runApp(const Task1App());

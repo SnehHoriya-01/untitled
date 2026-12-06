@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import '../models/restaurant.dart';
+import '../core/models/restaurant.dart';
 
 /// Task 1: Restaurant Detail Navigation
 /// Single-concept navigation with argument passing.
 
-// Hardcoded sample data (at least 3 entries as required)
 const List<Restaurant> sampleRestaurants = [
   Restaurant(
     id: 'r1',
@@ -32,7 +31,6 @@ const List<Restaurant> sampleRestaurants = [
   ),
 ];
 
-// Screen 1: Home List Screen
 class Task1HomeScreen extends StatelessWidget {
   const Task1HomeScreen({super.key});
 
@@ -75,7 +73,6 @@ class Task1HomeScreen extends StatelessWidget {
                 ],
               ),
               onTap: () {
-                // Pass arguments via Navigator.push / pushNamed
                 Navigator.pushNamed(
                   context,
                   '/task1_detail',
@@ -94,13 +91,11 @@ class Task1HomeScreen extends StatelessWidget {
   }
 }
 
-// Screen 2: Detail Screen receiving route arguments
 class Task1DetailScreen extends StatelessWidget {
   const Task1DetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Extract arguments passed from home screen
     final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
 
     final String name = args?['name'] ?? 'Unknown Restaurant';

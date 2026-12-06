@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/section_d_ai_demo.dart';
+import 'section_d_ai_demo.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

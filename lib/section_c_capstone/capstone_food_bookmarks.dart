@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import '../database/database_helper.dart';
-import '../models/food_item.dart';
+import '../core/database/database_helper.dart';
+import '../core/models/food_item.dart';
 
 /// Section C Mini Capstone Project: Offline Food Bookmarks
 /// Smart Services Food Delivery Module
 
-// At least 6 hardcoded food items on Browse tab
 const List<FoodItem> sampleFoodItems = [
   FoodItem(
     id: 'f1',
@@ -45,7 +44,6 @@ const List<FoodItem> sampleFoodItems = [
   ),
 ];
 
-// Main Mini Capstone Tab Container Screen
 class MiniCapstoneHomeScreen extends StatefulWidget {
   const MiniCapstoneHomeScreen({super.key});
 
@@ -55,8 +53,6 @@ class MiniCapstoneHomeScreen extends StatefulWidget {
 
 class _MiniCapstoneHomeScreenState extends State<MiniCapstoneHomeScreen> {
   int _currentIndex = 0;
-
-  // Key to trigger refresh on Saved tab when tab changes
   final GlobalKey<_SavedTabState> _savedTabKey = GlobalKey<_SavedTabState>();
 
   @override
@@ -83,7 +79,6 @@ class _MiniCapstoneHomeScreenState extends State<MiniCapstoneHomeScreen> {
           setState(() {
             _currentIndex = index;
           });
-          // Refresh Saved tab data whenever user taps Saved tab
           if (index == 1) {
             _savedTabKey.currentState?.fetchSavedBookmarks();
           }
@@ -103,7 +98,6 @@ class _MiniCapstoneHomeScreenState extends State<MiniCapstoneHomeScreen> {
   }
 }
 
-// Tab 1: Browse Tab (Displays at least 6 hardcoded food items)
 class BrowseTab extends StatelessWidget {
   const BrowseTab({super.key});
 
@@ -133,7 +127,6 @@ class BrowseTab extends StatelessWidget {
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () async {
-              // Navigate via named route to Food Detail Screen
               await Navigator.pushNamed(
                 context,
                 '/mini_capstone_detail',
@@ -147,7 +140,6 @@ class BrowseTab extends StatelessWidget {
   }
 }
 
-// Tab 2: Saved Tab (Fetches bookmarks from SQLite on initState with loading & empty states)
 class SavedTab extends StatefulWidget {
   const SavedTab({super.key});
 
@@ -179,7 +171,6 @@ class _SavedTabState extends State<SavedTab> {
   }
 
   Future<void> _removeBookmark(FoodItem item, int index) async {
-    // Immediate state refresh
     setState(() {
       _bookmarkedItems.removeAt(index);
     });
@@ -252,7 +243,6 @@ class _SavedTabState extends State<SavedTab> {
   }
 }
 
-// Screen: Detail Screen for Food Item with Bookmark / Remove Bookmark button & SQLite sync
 class MiniCapstoneDetailScreen extends StatefulWidget {
   const MiniCapstoneDetailScreen({super.key});
 
@@ -298,7 +288,6 @@ class _MiniCapstoneDetailScreenState extends State<MiniCapstoneDetailScreen> {
     if (_item == null) return;
 
     if (_isBookmarked) {
-      // Delete from SQLite
       await DatabaseHelper.instance.deleteBookmark(_item!.id);
       if (mounted) {
         setState(() => _isBookmarked = false);
@@ -307,7 +296,6 @@ class _MiniCapstoneDetailScreenState extends State<MiniCapstoneDetailScreen> {
         );
       }
     } else {
-      // Insert into SQLite
       await DatabaseHelper.instance.insertBookmark(_item!);
       if (mounted) {
         setState(() => _isBookmarked = true);

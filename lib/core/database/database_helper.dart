@@ -20,7 +20,7 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDB(String filePath) async {
-    // If running on desktop (Windows, Linux, macOS), initialize sqflite ffi
+    // Desktop initialization (Windows, Linux, macOS)
     if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
@@ -37,7 +37,6 @@ class DatabaseHelper {
   }
 
   Future<void> _createDB(Database db, int version) async {
-    // Table for Food Orders (Task 4 & Section D)
     await db.execute('''
       CREATE TABLE orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,7 +45,6 @@ class DatabaseHelper {
       )
     ''');
 
-    // Table for Bookmarks (Section C Mini Capstone)
     await db.execute('''
       CREATE TABLE bookmarks (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,7 +56,7 @@ class DatabaseHelper {
     ''');
   }
 
-  // --- ORDER OPERATIONS (Task 4 & Section D) ---
+  // --- ORDER OPERATIONS ---
 
   Future<int> insertOrder(FoodOrder order) async {
     final db = await instance.database;
@@ -90,7 +88,6 @@ class DatabaseHelper {
     );
   }
 
-  // Seed check for Section D (only inserts on initial launch if empty)
   Future<void> seedInitialOrdersIfEmpty() async {
     final db = await instance.database;
     final count = Sqflite.firstIntValue(
@@ -103,7 +100,7 @@ class DatabaseHelper {
     }
   }
 
-  // --- BOOKMARK OPERATIONS (Section C Mini Capstone) ---
+  // --- BOOKMARK OPERATIONS ---
 
   Future<int> insertBookmark(FoodItem item) async {
     final db = await instance.database;

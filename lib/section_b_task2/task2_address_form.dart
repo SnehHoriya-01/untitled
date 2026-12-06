@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Task 2: Delivery Address Form with Validation
-/// Form widgets with state & validation logic.
+/// Form widgets combined with state and validation logic.
 
 class Task2AddressFormScreen extends StatefulWidget {
   const Task2AddressFormScreen({super.key});
@@ -11,29 +11,23 @@ class Task2AddressFormScreen extends StatefulWidget {
 }
 
 class _Task2AddressFormScreenState extends State<Task2AddressFormScreen> {
-  // GlobalKey to uniquely identify the Form widget and enable validation
   final _formKey = GlobalKey<FormState>();
 
-  // TextEditingControllers for address and phone fields
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
 
-  // State variables for submitted summary display
   String? _submittedAddress;
   String? _submittedPhone;
 
   @override
   void dispose() {
-    // Clean up controllers when widget is removed from tree to prevent memory leaks
     _addressController.dispose();
     _phoneController.dispose();
     super.dispose();
   }
 
   void _submitForm() {
-    // Validate form fields using GlobalKey
     if (_formKey.currentState!.validate()) {
-      // Save form state and update state without navigating away
       setState(() {
         _submittedAddress = _addressController.text.trim();
         _submittedPhone = _phoneController.text.trim();
@@ -42,7 +36,7 @@ class _Task2AddressFormScreenState extends State<Task2AddressFormScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Address and Phone Number submitted successfully!'),
-          backgroundColor: Colors.green,
+          backgroundColor: Colors.teal,
         ),
       );
     }
@@ -74,7 +68,6 @@ class _Task2AddressFormScreenState extends State<Task2AddressFormScreen> {
               key: _formKey,
               child: Column(
                 children: [
-                  // Address Field Validation
                   TextFormField(
                     controller: _addressController,
                     decoration: const InputDecoration(
@@ -88,12 +81,10 @@ class _Task2AddressFormScreenState extends State<Task2AddressFormScreen> {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter a delivery address';
                       }
-                      return null; // Valid
+                      return null;
                     },
                   ),
                   const SizedBox(height: 16),
-
-                  // Phone Number Validation (Exactly 10 numeric digits)
                   TextFormField(
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
@@ -112,12 +103,10 @@ class _Task2AddressFormScreenState extends State<Task2AddressFormScreen> {
                       if (!phoneRegex.hasMatch(trimmed)) {
                         return 'Phone number must contain exactly 10 digits';
                       }
-                      return null; // Valid
+                      return null;
                     },
                   ),
                   const SizedBox(height: 20),
-
-                  // Submit Button
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.teal,
@@ -136,7 +125,6 @@ class _Task2AddressFormScreenState extends State<Task2AddressFormScreen> {
             ),
             const SizedBox(height: 30),
 
-            // Summary Widget below form (displays via setState on valid submission)
             if (_submittedAddress != null && _submittedPhone != null) ...[
               Card(
                 color: Colors.teal.shade50,

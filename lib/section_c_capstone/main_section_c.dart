@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/capstone_food_bookmarks.dart';
+import 'capstone_food_bookmarks.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/task3_favourites.dart';
+import 'task3_favourites.dart';
 
 void main() {
   runApp(const Task3App());

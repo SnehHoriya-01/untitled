@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../database/database_helper.dart';
-import '../models/food_order.dart';
+import '../core/database/database_helper.dart';
+import '../core/models/food_order.dart';
 
 /// Section D: AI-Augmented Learning Demo Screen
 /// Demonstrates SQLite operations, initial seed check, dialog update, and async delete.
@@ -25,9 +25,7 @@ class _SectionDAiDemoScreenState extends State<SectionDAiDemoScreen> {
   Future<void> _initializeAndFetchData() async {
     setState(() => _isLoading = true);
 
-    // STEP 2 CORRECTION: Check if table is empty before inserting sample records
     await DatabaseHelper.instance.seedInitialOrdersIfEmpty();
-
     final orders = await DatabaseHelper.instance.getOrders();
 
     if (mounted) {
@@ -38,7 +36,6 @@ class _SectionDAiDemoScreenState extends State<SectionDAiDemoScreen> {
     }
   }
 
-  // Update operation: dialog to update quantity with proper await & setState
   Future<void> _showUpdateQuantityDialog(FoodOrder order) async {
     final controller = TextEditingController(text: order.quantity.toString());
 
@@ -75,10 +72,8 @@ class _SectionDAiDemoScreenState extends State<SectionDAiDemoScreen> {
     );
 
     if (newQuantity != null && order.id != null) {
-      // Perform database update with await
       await DatabaseHelper.instance.updateOrderQuantity(order.id!, newQuantity);
 
-      // Refresh list from SQLite database and update state
       final updatedOrders = await DatabaseHelper.instance.getOrders();
       if (mounted) {
         setState(() {
@@ -91,11 +86,9 @@ class _SectionDAiDemoScreenState extends State<SectionDAiDemoScreen> {
     }
   }
 
-  // Delete operation with proper async/await handling and immediate UI refresh
   Future<void> _deleteOrder(int orderId, int index) async {
     final deletedOrder = _orders[index];
 
-    // Immediate UI update
     setState(() {
       _orders.removeAt(index);
     });
@@ -108,7 +101,6 @@ class _SectionDAiDemoScreenState extends State<SectionDAiDemoScreen> {
         );
       }
     } catch (e) {
-      // Rollback if DB write fails
       setState(() {
         _orders.insert(index, deletedOrder);
       });

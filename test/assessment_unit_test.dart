@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:untitled/models/food_item.dart';
-import 'package:untitled/models/food_order.dart';
-import 'package:untitled/models/restaurant.dart';
+import 'package:untitled/core/models/food_item.dart';
+import 'package:untitled/core/models/food_order.dart';
+import 'package:untitled/core/models/restaurant.dart';
 
 void main() {
   group('Assessment Data Model Tests', () {

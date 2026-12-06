@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/restaurant.dart';
+import '../core/models/restaurant.dart';
 
 /// Task 3: Restaurant Browser with Favourites via Gesture
 /// List UI, gesture detection, and bottom navigation combined.
@@ -14,7 +14,6 @@ class Task3FavouritesScreen extends StatefulWidget {
 class _Task3FavouritesScreenState extends State<Task3FavouritesScreen> {
   int _selectedIndex = 0;
 
-  // Hardcoded list of at least 5 restaurants
   final List<Restaurant> _allRestaurants = const [
     Restaurant(id: 'r1', name: 'Bella Italia Bistro', cuisine: 'Italian', rating: 4.8),
     Restaurant(id: 'r2', name: 'Sakura Sushi Bar', cuisine: 'Japanese', rating: 4.6),
@@ -23,7 +22,6 @@ class _Task3FavouritesScreenState extends State<Task3FavouritesScreen> {
     Restaurant(id: 'r5', name: 'Curry Kingdom', cuisine: 'Indian', rating: 4.9),
   ];
 
-  // List of favourites maintained in state
   final List<Restaurant> _favouriteRestaurants = [];
 
   void _toggleFavourite(Restaurant restaurant) {
@@ -52,7 +50,6 @@ class _Task3FavouritesScreenState extends State<Task3FavouritesScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      // Tab 1: Restaurants List
       ListView.builder(
         itemCount: _allRestaurants.length,
         padding: const EdgeInsets.all(12),
@@ -60,7 +57,6 @@ class _Task3FavouritesScreenState extends State<Task3FavouritesScreen> {
           final restaurant = _allRestaurants[index];
           final isFav = _favouriteRestaurants.contains(restaurant);
 
-          // Wrap each item with GestureDetector for onLongPress
           return GestureDetector(
             onLongPress: () => _toggleFavourite(restaurant),
             child: Card(
@@ -88,7 +84,6 @@ class _Task3FavouritesScreenState extends State<Task3FavouritesScreen> {
         },
       ),
 
-      // Tab 2: Favourites Tab
       _favouriteRestaurants.isEmpty
           ? const Center(
               child: Text(
